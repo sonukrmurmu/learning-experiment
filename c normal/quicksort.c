@@ -1,5 +1,5 @@
 #include <stdio.h>
-void sortsss(int *arr,int lowest,int highest){
+void quicksortsss(int *arr,int lowest,int highest){
     if(highest<=lowest){
         return;
     }else{
@@ -20,15 +20,32 @@ void sortsss(int *arr,int lowest,int highest){
     sortsss(arr,k+1,highest);
     }
 }
-int main(){
-    int arr[10]={10,19,7,6,15,20,64,13,14,24};
-    int size = sizeof(arr)/sizeof(int);
-    sortsss(arr,0,size-1);
-    printf("Sorted array: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
+int quickselectt(int *arr,int lowest,int highest,int target){
+    //target is in calling function size/2
+     if(highest<=lowest){
+        return arr[lowest];
+    }else{
+        int pivot = highest;
+        int k = lowest;
+        for(int i =  lowest;i<highest;i++){
+            if(arr[pivot]>arr[i]){
+                int temp = arr[i];
+                arr[i]=arr[k];
+                arr[k]=temp;
+                k++;
+            }
+        }
+    int temp = arr[highest];
+    arr[highest] = arr[k];
+    arr[k] = temp;
+    if(k==target){
+        return arr[k];
     }
-    printf("\n");
-        return 0;
+    else if(k>target){
+    return sortsss(arr,lowest,k-1);
+    }else{
+    return sortsss(arr,k+1,highest);
+    }
 
+}
 }
