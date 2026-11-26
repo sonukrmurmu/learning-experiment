@@ -37,7 +37,7 @@ int quickselectt(int *arr,int lowest,int highest,int target){
         }
     int temp = arr[highest];
     arr[highest] = arr[k];
-    arr[k] = temp;
+    arr[k] = temp;      
     if(k==target){
         return arr[k];
     }
