@@ -2,10 +2,7 @@
 int maxArea(int* height,int heightSize){
     int first = 0;
     int last = heightSize-1;
-    int left = height[first];
-    int right = height[last];
     int distance=last-first;
-    int leftshrink=1,rightshrink=0;
     int equalheight = 0,newans=0;
     if(height[first]>height[last]){
             equalheight = height[last];
@@ -23,11 +20,8 @@ int maxArea(int* height,int heightSize){
         newans = equalheight*distance;
         if(newans>oldans){
             oldans = newans;
-            int temp = leftshrink;
-            leftshrink = rightshrink;
-            rightshrink = temp;
         }
-        if(leftshrink == 1){
+        if(height[first] < height[last]){
             first++;
         }else{
             last--;
