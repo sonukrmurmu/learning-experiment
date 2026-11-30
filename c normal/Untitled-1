@@ -1,0 +1,1 @@
+adb install -r -i com.android.vending /home/sonukrmurmu/Documents/IndicT/RepLock/app/release/app-release.apk
