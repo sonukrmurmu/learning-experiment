@@ -37,6 +37,14 @@ int main(){
    //int printf(fp,constant char * format ,....)
 
    printf("%d",fprintf(fp1,"Hello World"));
+   //or 
+   fprintf(stdout,"HEllo World %d",age);
+   //remember these 
+   fflush(stdout);
+   fflush(fp1);
+   fflush(stdin);
+   fflush(NULL);
+   //at the top setbuff(stdout,NULL);
    //error caused due to fprintf return a int value
 return 0;
 }
